@@ -33,3 +33,24 @@ class Customers(db.Model):
     service_tickets: Mapped[list["ServiceTickets"]] = relationship(
         back_populates="customer"
     )
+
+#  Service Tickets Table
+
+class ServiceTickets(db.Model):
+    __tablename__ = "service_tickets"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    customer_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("customers.id"), nullable=False
+    )
+    service_desc: Mapped[str] = mapped_column(String)
+    service_date: Mapped[str] = mapped_column(Date)
+    vin: Mapped[str] = mapped_column(String)
+
+    # Relationships
+    customer: Mapped["Customers"] = relationship(back_populates="service_tickets")
+    mechanics: Mapped[list["Mechanics"]] = relationship(
+        secondary="service_assignments", back_populates="service_tickets"
+    )
+
+
