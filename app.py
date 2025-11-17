@@ -53,4 +53,19 @@ class ServiceTickets(db.Model):
         secondary="service_assignments", back_populates="service_tickets"
     )
 
+#  Mechanic Table 
 
+class Mechanics(db.Model):
+    __tablename__ = "mechanics"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    first_name: Mapped[str] = mapped_column(String)
+    last_name: Mapped[str] = mapped_column(String)
+    email: Mapped[str] = mapped_column(String, unique=True)
+    salary: Mapped[float] = mapped_column(Float)
+    address: Mapped[str] = mapped_column(String)
+
+    # Relationships
+    service_tickets: Mapped[list["ServiceTickets"]] = relationship(
+        secondary="service_assignments", back_populates="mechanics"
+    )
