@@ -82,3 +82,10 @@ class ServiceAssignments(db.Model):
         ForeignKey("mechanics.id"), primary_key=True
     )
 
+#  Create tables 
+with app.app_context():
+    db.create_all()
+    print("Database created (or already exists).")
+
+if __name__ == "__main__":
+    app.run(debug=True)
