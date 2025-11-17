@@ -69,3 +69,16 @@ class Mechanics(db.Model):
     service_tickets: Mapped[list["ServiceTickets"]] = relationship(
         secondary="service_assignments", back_populates="mechanics"
     )
+
+#  Service Assignments Junction Table
+
+class ServiceAssignments(db.Model):
+    __tablename__ = "service_assignments"
+
+    service_ticket_id: Mapped[int] = mapped_column(
+        ForeignKey("service_tickets.id"), primary_key=True
+    )
+    mechanic_id: Mapped[int] = mapped_column(
+        ForeignKey("mechanics.id"), primary_key=True
+    )
+
